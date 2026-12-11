@@ -15,6 +15,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Install Android APK verification tools
+        run: sdkmanager 'build-tools;35.0.0'
+
       - name: Verify and publish signed APK
         env:
           GH_TOKEN: ${{ github.token }}

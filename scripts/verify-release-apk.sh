@@ -9,9 +9,9 @@ if [[ -z "$sdk" ]]; then
   echo "Set ANDROID_HOME to an Android SDK with Build Tools installed." >&2
   exit 1
 fi
-signer=$(find "$sdk/build-tools" -name apksigner -type f -print | sort -V | tail -1)
+signer="$sdk/build-tools/35.0.0/apksigner"
 if [[ ! -x "$signer" ]]; then
-  echo "Android SDK Build Tools apksigner is missing." >&2
+  echo "Install Android SDK Build Tools 35.0.0." >&2
   exit 1
 fi
 
@@ -19,6 +19,7 @@ verified=$("$signer" verify --print-certs "$apk")
 actual=$(awk -F ': ' '/^Signer #[0-9]+ certificate SHA-256 digest:/{print $2}' <<<"$verified")
 if [[ "$actual" != "$(cat "$certificate")" ]]; then
   echo "The APK signing certificate does not match the original Sobok certificate." >&2
+  printf '%s\n' "$verified" >&2
   exit 1
 fi
 
