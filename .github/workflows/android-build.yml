@@ -1,4 +1,4 @@
-name: Build and release Android APK
+name: Check Android build
 
 on:
   push:
@@ -33,60 +33,6 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Restore test signing key
-        env:
-          SOBOK_SIGNING_KEY: ${{ secrets.SOBOK_ANDROID_DEBUG_KEYSTORE }}
-        run: |
-          if [[ -z "$SOBOK_SIGNING_KEY" ]]; then
-            echo "::warning::No test signing key configured. This build uses a fresh debug key."
-          else
-            install -d -m 700 ~/.android
-            umask 077
-            printf '%s' "$SOBOK_SIGNING_KEY" | base64 --decode > ~/.android/debug.keystore
-          fi
-
-      - name: Assemble debug APK
+      - name: Check Android build
         working-directory: android
-        env:
-          SOBOK_BUILD_NUMBER: ${{ github.run_number }}
         run: ./gradlew --no-daemon assembleDebug
-
-      - name: Prepare APK
-        run: |
-          mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/sobok-debug.apk
-          (cd dist && sha256sum sobok-debug.apk > sobok-debug.apk.sha256)
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sobok-android-${{ github.run_id }}
-          path: dist/
-          if-no-files-found: error
-          overwrite: true
-
-  release:
-    if: github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: sobok-android-${{ github.run_id }}
-          path: dist
-
-      - name: Publish prerelease
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          BUILD_COMMIT: ${{ github.sha }}
-          RUN_NUMBER: ${{ github.run_number }}
-          RUN_ATTEMPT: ${{ github.run_attempt }}
-        run: |
-          tag="build-${RUN_NUMBER}.${RUN_ATTEMPT}"
-          gh release create "$tag" dist/sobok-debug.apk dist/sobok-debug.apk.sha256 \
-            --target "$BUILD_COMMIT" \
-            --title "소복 테스트 빌드 ${RUN_NUMBER}.${RUN_ATTEMPT}" \
-            --prerelease \
-            --notes "갤럭시 테스트용 APK. 빌드 커밋: ${BUILD_COMMIT}."

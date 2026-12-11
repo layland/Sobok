@@ -1,0 +1,40 @@
+name: Publish signed Sobok APK
+
+on:
+  push:
+    branches: ['apk-release/build-*']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify and publish signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          tag="${RELEASE_BRANCH#apk-release/}"
+          [[ "$tag" =~ ^build-[1-9][0-9]*$ ]]
+          source=$(git rev-parse HEAD^)
+          git merge-base --is-ancestor "$source" origin/main
+          git show "$source:android/release-certificate.sha256" > "$RUNNER_TEMP/sobok-certificate.sha256"
+          (cd release && sha256sum --check sobok-debug.apk.sha256)
+          ./scripts/verify-release-apk.sh release/sobok-debug.apk "${tag#build-}" "$RUNNER_TEMP/sobok-certificate.sha256"
+          if gh release view "$tag" --json tagName >/dev/null 2>&1; then
+            gh release upload "$tag" release/sobok-debug.apk release/sobok-debug.apk.sha256
+          else
+            gh release create "$tag" release/sobok-debug.apk release/sobok-debug.apk.sha256 \
+              --target "$source" \
+              --title "소복 테스트 빌드 ${tag#build-}" \
+              --prerelease \
+              --notes "기존 소복 설치용 APK와 같은 인증서로 서명한 갤럭시 테스트 빌드예요."
+          fi

@@ -46,4 +46,6 @@ npm start
 
 ## GitHub 테스트 릴리즈
 
-`main`에 푸시하거나 Actions에서 빌드를 직접 실행하면 서버와 캡슐 테스트 후 Android APK를 빌드합니다. `main` 빌드가 성공할 때마다 `build-빌드번호.시도번호` 태그로 GitHub 시험판을 만들고 APK와 SHA-256 체크섬을 올립니다. 같은 앱을 계속 업데이트하려면 GitHub Actions의 `SOBOK_ANDROID_DEBUG_KEYSTORE` 저장소 비밀에 같은 테스트 APK 서명 키를 사용합니다.
+`main`에 푸시하면 GitHub Actions가 테스트와 Android 컴파일을 확인합니다. 설치용 APK를 배포하려면 기존 소복 디버그 서명 키가 있는 빌드 환경에서 `./scripts/release-apk.sh`를 실행합니다. 이 명령은 원격 `main`과 일치하는 소스를 빌드한 후, 동일한 인증서로 서명된 APK와 SHA-256 체크섬을 별도 릴리즈 브랜치에 올립니다. GitHub Actions가 그 파일을 검증하고 시험판을 게시합니다.
+
+APK 서명에 사용하는 디버그 키는 빌드 환경에 보관합니다. 저장소의 `android/release-certificate.sha256`는 원래 소복 APK에서 추출한 공개 인증서 지문입니다. 처음 제공된 APK의 서명과 일치하는 배포본은 기존 앱 위에 업데이트할 수 있습니다. GitHub에서 별도 키로 서명됐던 초기 `build-2.1` APK를 설치한 경우에는 새 배포본으로 한 번 교체 설치해야 합니다.
