@@ -16,7 +16,10 @@ jobs:
           fetch-depth: 0
 
       - name: Install Android APK verification tools
-        run: sdkmanager 'build-tools;35.0.0'
+        run: |
+          if [[ ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0'
+          fi
 
       - name: Verify and publish signed APK
         env:
