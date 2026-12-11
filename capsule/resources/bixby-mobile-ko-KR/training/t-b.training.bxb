@@ -1,0 +1,68 @@
+train (t-by1t6r2x5u9v0k0a6d4l3h01) {
+  utterance ("[g:RecordFeed] 분유 (100)[v:FeedAmount]밀리 기록해 줘")
+  plan (Y2BmkCnISaxML8ovzUvRK85Pys/WC0pNzi9KCUotyKlkkMYh65aamoJFEiTsmAsUKGFgYmAEYgYgycgAAlA+AA==)
+  last-modified (1780000000000)
+}
+
+train (t-by1t6r2x5u9v0k0a6d4l3h02) {
+  utterance ("[g:RecordFeed] 분유 (120)[v:FeedAmount]밀리리터 먹였다고 기록해 줘")
+  plan (Y2BmkCnISaxML8ovzUvRK85Pys/WC0pNzi9KCUotyKlkkMYh65aamoJFEiTsmAsUKGFgYmAEYgYgycgAAlA+AA==)
+  last-modified (1780000000000)
+}
+
+train (t-by1t6r2x5u9v0k0a6d4l3h03) {
+  utterance ("[g:RecordFeed] 지금 분유 (80)[v:FeedAmount] 밀리 먹였어")
+  plan (Y2BmkCnISaxML8ovzUvRK85Pys/WC0pNzi9KCUotyKlkkMYh65aamoJFEiTsmAsUKGFgYmAEYgYgycgAAlA+AA==)
+  last-modified (1780000000000)
+}
+
+train (t-by1t6r2x5u9v0k0a6d4l3h04) {
+  utterance ("[g:RecordFeed] 분유 먹인 거 기록해 줘")
+  last-modified (1780000000000)
+}
+
+train (t-by1t6r2x5u9v0k0a6d4l3h05) {
+  utterance ("[g:StartNap] 지금 낮잠 시작 기록해 줘")
+  plan (Y2BikCnISaxML8ovzUvRK85Pys/WC0pNzi9KCUotyKlkkMSQDS5JLCrxSyxgYARCBigGkgA=)
+  last-modified (1780000000000)
+}
+
+train (t-by1t6r2x5u9v0k0a6d4l3h06) {
+  utterance ("[g:StartNap] 아기가 지금 낮잠 자")
+  plan (Y2BikCnISaxML8ovzUvRK85Pys/WC0pNzi9KCUotyKlkkMSQDS5JLCrxSyxgYARCBigGkgA=)
+  last-modified (1780000000000)
+}
+
+train (t-by1t6r2x5u9v0k0a6d4l3h07) {
+  utterance ("[g:StartNap] 낮잠 시작했어")
+  plan (Y2BikCnISaxML8ovzUvRK85Pys/WC0pNzi9KCUotyKlkkMSQDS5JLCrxSyxgYARCBigGkgA=)
+  last-modified (1780000000000)
+}
+
+train (t-by1t6r2x5u9v0k0a6d4l3h08) {
+  utterance ("[g:EndNap] 방금 낮잠에서 깼다고 기록해 줘")
+  plan (Y2BikCnISaxML8ovzUvRK85Pys/WC0pNzi9KCUotyKlkEMeQdc1L8UssYGAEQgYoBpIA)
+  last-modified (1780000000000)
+}
+
+train (t-by1t6r2x5u9v0k0a6d4l3h09) {
+  utterance ("[g:EndNap] 낮잠 종료 기록해 줘")
+  plan (Y2BikCnISaxML8ovzUvRK85Pys/WC0pNzi9KCUotyKlkEMeQdc1L8UssYGAEQgYoBpIA)
+  last-modified (1780000000000)
+}
+
+train (t-by1t6r2x5u9v0k0a6d4l3h10) {
+  utterance ("[g:EndNap] 아기가 낮잠에서 일어났어")
+  plan (Y2BikCnISaxML8ovzUvRK85Pys/WC0pNzi9KCUotyKlkEMeQdc1L8UssYGAEQgYoBpIA)
+  last-modified (1780000000000)
+}
+
+train (t-by1t6r2x5u9v0k0a6d4l3h11) {
+  utterance ("[g:FeedAmount] (100)[v:FeedAmount]밀리리터")
+  last-modified (1780000000000)
+}
+
+train (t-by1t6r2x5u9v0k0a6d4l3h12) {
+  utterance ("[g:FeedAmount] (80)[v:FeedAmount] 밀리")
+  last-modified (1780000000000)
+}

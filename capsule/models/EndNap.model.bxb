@@ -1,0 +1,5 @@
+action (EndNap) {
+  description (End the baby's active nap.)
+  type (Calculation)
+  output (RecordReply)
+}

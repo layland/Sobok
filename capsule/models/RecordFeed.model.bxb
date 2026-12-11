@@ -1,0 +1,12 @@
+action (RecordFeed) {
+  description (Save a formula feeding with the given volume in milliliters.)
+  type (Calculation)
+  collect {
+    input (amount) {
+      type (FeedAmount)
+      min (Required)
+      max (One)
+    }
+  }
+  output (RecordReply)
+}

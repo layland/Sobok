@@ -1,0 +1,23 @@
+input-view {
+  match: FeedAmount
+  message {
+    template ("분유를 몇 밀리리터 먹였어요?")
+  }
+  render {
+    form {
+      elements {
+        number-input {
+          id (amount)
+          type (FeedAmount)
+          allow-negative (false)
+        }
+      }
+      on-submit {
+        goal: FeedAmount
+        value {
+          viv.core.FormElement(amount)
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+text (RecordReply) {
+  description (The journal API's spoken response.)
+}

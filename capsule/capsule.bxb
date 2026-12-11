@@ -1,0 +1,11 @@
+capsule {
+  id (playground.sobok)
+  version (0.1.0)
+  format (3)
+  targets {
+    target (bixby-mobile-ko-KR)
+  }
+  runtime-version (9) {
+    js-runtime-version (2)
+  }
+}

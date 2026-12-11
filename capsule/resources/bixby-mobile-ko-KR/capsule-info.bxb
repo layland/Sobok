@@ -1,0 +1,12 @@
+capsule-info {
+  display-name (소복)
+  dispatch-name (소복)
+  developer-name (소복)
+  icon-asset (/images/sobok.png)
+  description ("아기의 분유 양과 낮잠 시작·종료를 기록해요.")
+  search-keywords {
+    keyword (육아 일지)
+    keyword (분유)
+    keyword (낮잠)
+  }
+}

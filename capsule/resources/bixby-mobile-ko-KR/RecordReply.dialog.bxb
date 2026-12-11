@@ -1,0 +1,4 @@
+dialog (Result) {
+  match: RecordReply (this)
+  template ("#{raw(this)}")
+}

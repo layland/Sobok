@@ -1,0 +1,14 @@
+endpoints {
+  action-endpoints {
+    action-endpoint (RecordFeed) {
+      accepted-inputs (amount)
+      local-endpoint ("RecordFeed.js")
+    }
+    action-endpoint (StartNap) {
+      local-endpoint ("StartNap.js")
+    }
+    action-endpoint (EndNap) {
+      local-endpoint ("EndNap.js")
+    }
+  }
+}
