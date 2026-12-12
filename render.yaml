@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: sobok
+    runtime: docker
+    plan: free
+    dockerContext: ./server
+    dockerfilePath: ./server/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: VOICE_API_KEY
+        generateValue: true

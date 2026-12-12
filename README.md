@@ -16,6 +16,12 @@ npm start
 
 운영 호스트에서는 두 환경변수를 비밀 설정에 저장하고, 재시작할 때 같은 값을 사용합니다. 서버는 기본 3000번 포트에서 대기하며 `GET /health`로 데이터베이스 연결을 확인할 수 있습니다. 컨테이너를 쓰는 호스트는 `server/Dockerfile`을 사용하고 동일한 환경변수를 전달합니다. 데이터는 PostgreSQL에 저장되므로 호스트를 재시작해도 남습니다.
 
+### Render와 Neon으로 무료 테스트
+
+Neon 무료 프로젝트를 만들고, [Render Blueprint로 소복 배포](https://render.com/deploy?repo=https://github.com/layland/Sobok)를 열어 Neon의 PostgreSQL 연결 문자열을 Render의 `DATABASE_URL`에 입력합니다. 저장소의 `render.yaml`이 무료 웹 서비스를 선택하고 빅스비 인증 키를 생성합니다. Render의 HTTPS 주소에서 `/health`가 `{"ok":true}`를 반환하면 앱을 연결할 수 있습니다.
+
+Render 무료 웹 서비스는 요청이 없으면 잠듭니다. 한동안 사용하지 않은 뒤 첫 빅스비 요청이 실패하면 Render 서비스가 다시 시작된 후 일지를 확인하고 다시 말해 주세요.
+
 ## 2. 갤럭시 앱 연결
 
 1. 디버그 APK를 갤럭시에 설치합니다. 직접 빌드할 때는 JDK 17 이상과 Android SDK 35를 준비하고 `android`에서 `./gradlew assembleDebug`를 실행합니다.
